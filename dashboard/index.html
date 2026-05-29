@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon Seller Complaint Analytics Dashboard</title>
+  <meta name="description" content="Real-time analytics dashboard for Amazon seller complaint data — trends, escalations, SLA breaches, sentiment analysis, and AI-powered risk prediction." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── Sidebar ──────────────────────────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">📦</div>
+    <div>
+      <div class="logo-title">SellerIQ</div>
+      <div class="logo-sub">Complaint Analytics</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#overview" class="nav-item active" onclick="setSection('overview',this)">
+      <span class="nav-icon">🏠</span> Overview
+    </a>
+    <a href="#trends" class="nav-item" onclick="setSection('trends',this)">
+      <span class="nav-icon">📈</span> Trends
+    </a>
+    <a href="#escalations" class="nav-item" onclick="setSection('escalations',this)">
+      <span class="nav-icon">🚨</span> Escalations
+    </a>
+    <a href="#refunds" class="nav-item" onclick="setSection('refunds',this)">
+      <span class="nav-icon">💰</span> Refunds
+    </a>
+    <a href="#agents" class="nav-item" onclick="setSection('agents',this)">
+      <span class="nav-icon">👥</span> Agents
+    </a>
+    <a href="#sentiment" class="nav-item" onclick="setSection('sentiment',this)">
+      <span class="nav-icon">💬</span> Sentiment
+    </a>
+    <a href="#ml" class="nav-item" onclick="setSection('ml',this)">
+      <span class="nav-icon">🤖</span> AI Predictor
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="data-badge">📊 1,200 tickets loaded</div>
+    <div class="data-date">Jan 2024 – Dec 2025</div>
+  </div>
+</aside>
+
+<!-- ── Main Content ──────────────────────────────────────────────────────── -->
+<main class="main">
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1 class="page-title" id="page-title">Overview Dashboard</h1>
+      <div class="breadcrumb">Amazon Seller Support · Complaint Analytics</div>
+    </div>
+    <div class="topbar-right">
+      <div class="filter-group">
+        <select id="filter-category" class="filter-select" onchange="applyFilters()">
+          <option value="all">All Categories</option>
+          <option value="Account Health">Account Health</option>
+          <option value="Payments">Payments</option>
+          <option value="Listings">Listings</option>
+          <option value="FBA">FBA</option>
+          <option value="Returns">Returns</option>
+          <option value="Suspensions">Suspensions</option>
+          <option value="A-to-Z Claims">A-to-Z Claims</option>
+        </select>
+        <select id="filter-priority" class="filter-select" onchange="applyFilters()">
+          <option value="all">All Priorities</option>
+          <option value="Critical">Critical</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <select id="filter-region" class="filter-select" onchange="applyFilters()">
+          <option value="all">All Regions</option>
+          <option value="NA">NA</option>
+          <option value="EU">EU</option>
+          <option value="FE">FE</option>
+          <option value="IN">IN</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── OVERVIEW SECTION ── -->
+  <section class="section" id="section-overview">
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card" id="kpi-total">
+        <div class="kpi-icon">🎫</div>
+        <div class="kpi-label">Total Tickets</div>
+        <div class="kpi-value" id="kpi-total-val">—</div>
+        <div class="kpi-trend positive" id="kpi-total-trend">Loading...</div>
+      </div>
+      <div class="kpi-card" id="kpi-escalation">
+        <div class="kpi-icon">🚨</div>
+        <div class="kpi-label">Escalation Rate</div>
+        <div class="kpi-value" id="kpi-escalation-val">—</div>
+        <div class="kpi-trend negative" id="kpi-esc-trend">Loading...</div>
+      </div>
+      <div class="kpi-card" id="kpi-sla">
+        <div class="kpi-icon">⏱️</div>
+        <div class="kpi-label">SLA Breach Rate</div>
+        <div class="kpi-value" id="kpi-sla-val">—</div>
+        <div class="kpi-trend negative" id="kpi-sla-trend">Loading...</div>
+      </div>
+      <div class="kpi-card" id="kpi-resolution">
+        <div class="kpi-icon">🕒</div>
+        <div class="kpi-label">Avg Resolution</div>
+        <div class="kpi-value" id="kpi-resolution-val">—</div>
+        <div class="kpi-trend" id="kpi-res-trend">Loading...</div>
+      </div>
+      <div class="kpi-card" id="kpi-satisfaction">
+        <div class="kpi-icon">⭐</div>
+        <div class="kpi-label">Avg Satisfaction</div>
+        <div class="kpi-value" id="kpi-sat-val">—</div>
+        <div class="kpi-trend" id="kpi-sat-trend">Loading...</div>
+      </div>
+      <div class="kpi-card" id="kpi-refunds">
+        <div class="kpi-icon">💸</div>
+        <div class="kpi-label">Total Refunds</div>
+        <div class="kpi-value" id="kpi-refunds-val">—</div>
+        <div class="kpi-trend" id="kpi-ref-trend">Loading...</div>
+      </div>
+    </div>
+
+    <!-- Row 1 Charts -->
+    <div class="charts-row">
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <h2 class="chart-title">📋 Complaint Volume by Category</h2>
+          <div class="chart-badge">Donut Chart</div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-category-donut"></canvas>
+        </div>
+      </div>
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <h2 class="chart-title">📊 Priority Distribution</h2>
+          <div class="chart-badge">Bar Chart</div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-priority-bar"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resolution Time Table -->
+    <div class="chart-card full">
+      <div class="chart-header">
+        <h2 class="chart-title">⏱️ Category Performance Overview</h2>
+        <div class="chart-badge">Data Table</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="category-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Tickets</th>
+              <th>Avg Resolution (hrs)</th>
+              <th>SLA Breach %</th>
+              <th>Avg Satisfaction</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="category-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ── TRENDS SECTION ── -->
+  <section class="section hidden" id="section-trends">
+    <div class="chart-card full">
+      <div class="chart-header">
+        <h2 class="chart-title">📈 Monthly Complaint & SLA Breach Trends</h2>
+        <div class="chart-badge">Line Chart</div>
+      </div>
+      <div class="chart-wrap tall">
+        <canvas id="chart-monthly-line"></canvas>
+      </div>
+    </div>
+    <div class="charts-row">
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <h2 class="chart-title">🕒 Avg Resolution Time by Category</h2>
+          <div class="chart-badge">Horizontal Bar</div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-resolution-hbar"></canvas>
+        </div>
+      </div>
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <h2 class="chart-title">🌍 SLA Breach by Region</h2>
+          <div class="chart-badge">Polar Area</div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-region-polar"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ESCALATIONS SECTION ── -->
+  <section class="section hidden" id="section-escalations">
+    <div class="charts-row">
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <h2 class="chart-title">🚨 Escalation Rate by Category</h2>
+          <div class="chart-badge">Bar Chart</div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-esc-category"></canvas>
+        </div>
+      </div>
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <h2 class="chart-title">❗ Top Escalation Reasons</h2>
+          <div class="chart-badge">Horizontal Bar</div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-esc-reasons"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="chart-card full">
+      <div class="chart-header">
+        <h2 class="chart-title">⚡ Escalation by Priority Level</h2>
+        <div class="chart-badge">Stacked Bar</div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="chart-priority-esc"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── REFUNDS SECTION ── -->
+  <section class="section hidden" id="section-refunds">
+    <div class="charts-row">
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <h2 class="chart-title">💰 Refund Amount by Category</h2>
+          <div class="chart-badge">Bar Chart</div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-refund-amount"></canvas>
+        </div>
+      </div>
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <h2 class="chart-title">🔢 Refunds Issued Count</h2>
+          <div class="chart-badge">Doughnut</div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-refund-count"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="chart-card full">
+      <div class="chart-header">
+        <h2 class="chart-title">💸 Refund Details by Category</h2>
+        <div class="chart-badge">Data Table</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Category</th><th>Refunds Issued</th><th>Total Refund (USD)</th><th>Avg Refund (USD)</th></tr>
+          </thead>
+          <tbody id="refund-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── AGENTS SECTION ── -->
+  <section class="section hidden" id="section-agents">
+    <div class="chart-card full">
+      <div class="chart-header">
+        <h2 class="chart-title">👥 Agent Performance Radar</h2>
+        <div class="chart-badge">Radar Chart</div>
+      </div>
+      <div class="chart-wrap tall">
+        <canvas id="chart-agent-radar"></canvas>
+      </div>
+    </div>
+    <div class="chart-card full">
+      <div class="chart-header">
+        <h2 class="chart-title">📋 Agent Leaderboard</h2>
+        <div class="chart-badge">Data Table</div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rank</th><th>Agent</th><th>Tickets</th>
+              <th>Avg Resolution (hrs)</th><th>SLA Breaches</th>
+              <th>Avg Satisfaction</th><th>Escalation %</th>
+            </tr>
+          </thead>
+          <tbody id="agent-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SENTIMENT SECTION ── -->
+  <section class="section hidden" id="section-sentiment">
+    <div class="charts-row">
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <h2 class="chart-title">💬 Overall Sentiment Distribution</h2>
+          <div class="chart-badge">Donut</div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-sentiment-overall"></canvas>
+        </div>
+      </div>
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <h2 class="chart-title">📊 Sentiment by Category</h2>
+          <div class="chart-badge">Grouped Bar</div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-sentiment-category"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="chart-card full">
+      <div class="chart-header">
+        <h2 class="chart-title">🌡️ Satisfaction Heatmap — Category × Region</h2>
+        <div class="chart-badge">Heatmap</div>
+      </div>
+      <div id="heatmap-container" class="heatmap-container"></div>
+    </div>
+  </section>
+
+  <!-- ── ML PREDICTOR SECTION ── -->
+  <section class="section hidden" id="section-ml">
+    <div class="ml-header-banner">
+      <div class="ml-banner-icon">🤖</div>
+      <div>
+        <h2 class="ml-banner-title">AI-Powered Risk Prediction</h2>
+        <p class="ml-banner-sub">Enter ticket details below to get real-time escalation risk and SLA breach probability predictions powered by our trained ML models.</p>
+      </div>
+    </div>
+
+    <div class="ml-grid">
+      <!-- Input Form -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h2 class="chart-title">🎯 Ticket Details</h2>
+        </div>
+        <div class="ml-form">
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="ml-category" class="ml-select">
+              <option value="0">Account Health</option>
+              <option value="1">Payments</option>
+              <option value="2">Listings</option>
+              <option value="3">FBA</option>
+              <option value="4">Returns</option>
+              <option value="5">Suspensions</option>
+              <option value="6">A-to-Z Claims</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Priority</label>
+            <select id="ml-priority" class="ml-select">
+              <option value="0">Low</option>
+              <option value="1">Medium</option>
+              <option value="2">High</option>
+              <option value="3">Critical</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">First Response Time (hrs): <span id="ml-resp-val">4</span></label>
+            <input type="range" id="ml-response" min="0.5" max="72" step="0.5" value="4" class="ml-slider" oninput="document.getElementById('ml-resp-val').textContent=this.value" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Resolution Time (hrs): <span id="ml-res-val">24</span></label>
+            <input type="range" id="ml-resolution" min="1" max="200" step="1" value="24" class="ml-slider" oninput="document.getElementById('ml-res-val').textContent=this.value" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">SLA Target (hrs)</label>
+            <select id="ml-sla" class="ml-select">
+              <option value="24">24 hrs (Payments, Listings)</option>
+              <option value="48">48 hrs (Account Health, Returns, A-to-Z)</option>
+              <option value="72">72 hrs (FBA, Suspensions)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Region</label>
+            <select id="ml-region" class="ml-select">
+              <option value="0">NA</option>
+              <option value="1">EU</option>
+              <option value="2">FE</option>
+              <option value="3">IN</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Refund Issued?</label>
+            <select id="ml-refund" class="ml-select">
+              <option value="0">No</option>
+              <option value="1">Yes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Complaint Text Length (chars): <span id="ml-len-val">250</span></label>
+            <input type="range" id="ml-textlen" min="50" max="600" step="10" value="250" class="ml-slider" oninput="document.getElementById('ml-len-val').textContent=this.value" />
+          </div>
+          <button class="ml-predict-btn" onclick="runPrediction()">🔮 Predict Risk</button>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="ml-results">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h2 class="chart-title">🚨 Escalation Risk</h2>
+          </div>
+          <div class="risk-display" id="esc-risk-display">
+            <div class="risk-gauge-wrap">
+              <canvas id="chart-esc-gauge" width="220" height="130"></canvas>
+            </div>
+            <div class="risk-score-label" id="esc-score-label">—</div>
+            <div class="risk-level-badge" id="esc-level-badge">Run prediction</div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h2 class="chart-title">⏱️ SLA Breach Risk</h2>
+          </div>
+          <div class="risk-display">
+            <div class="risk-gauge-wrap">
+              <canvas id="chart-sla-gauge" width="220" height="130"></canvas>
+            </div>
+            <div class="risk-score-label" id="sla-score-label">—</div>
+            <div class="risk-level-badge" id="sla-level-badge">Run prediction</div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h2 class="chart-title">📊 Model Performance</h2>
+          </div>
+          <div class="model-metrics" id="model-metrics-display">
+            <div class="metric-row"><span>Escalation Model</span><span class="badge-model">Random Forest</span></div>
+            <div class="metric-row"><span>Accuracy</span><span id="esc-acc">—</span></div>
+            <div class="metric-row"><span>F1 Score</span><span id="esc-f1">—</span></div>
+            <hr class="metric-divider"/>
+            <div class="metric-row"><span>SLA Model</span><span class="badge-model">Logistic Regression</span></div>
+            <div class="metric-row"><span>Accuracy</span><span id="sla-acc">—</span></div>
+            <div class="metric-row"><span>F1 Score</span><span id="sla-f1">—</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature Importances -->
+    <div class="charts-row">
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <h2 class="chart-title">🌲 Escalation Model — Feature Importance</h2>
+          <div class="chart-badge">Random Forest</div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-esc-fi"></canvas>
+        </div>
+      </div>
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <h2 class="chart-title">📉 SLA Model — Feature Importance</h2>
+          <div class="chart-badge">Logistic Regression</div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-sla-fi"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="embedded_data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

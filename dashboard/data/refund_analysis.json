@@ -1,0 +1,52 @@
+{
+  "columns": [
+    "category",
+    "refunds_issued",
+    "total_refund_usd",
+    "avg_refund_usd"
+  ],
+  "rows": [
+    {
+      "category": "Payments",
+      "refunds_issued": 125,
+      "total_refund_usd": 325704.23,
+      "avg_refund_usd": 2605.63
+    },
+    {
+      "category": "FBA",
+      "refunds_issued": 116,
+      "total_refund_usd": 274687.72,
+      "avg_refund_usd": 2368.0
+    },
+    {
+      "category": "Returns",
+      "refunds_issued": 94,
+      "total_refund_usd": 222781.16,
+      "avg_refund_usd": 2370.01
+    },
+    {
+      "category": "A-to-Z Claims",
+      "refunds_issued": 75,
+      "total_refund_usd": 178287.87,
+      "avg_refund_usd": 2377.17
+    },
+    {
+      "category": "Listings",
+      "refunds_issued": 34,
+      "total_refund_usd": 86318.38,
+      "avg_refund_usd": 2538.78
+    },
+    {
+      "category": "Account Health",
+      "refunds_issued": 33,
+      "total_refund_usd": 85750.97,
+      "avg_refund_usd": 2598.51
+    },
+    {
+      "category": "Suspensions",
+      "refunds_issued": 23,
+      "total_refund_usd": 63293.33,
+      "avg_refund_usd": 2751.88
+    }
+  ]
+}

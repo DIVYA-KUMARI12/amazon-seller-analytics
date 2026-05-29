@@ -1,0 +1,39 @@
+{
+  "columns": [
+    "region",
+    "tickets",
+    "avg_resolution_hrs",
+    "sla_breach_pct",
+    "avg_satisfaction"
+  ],
+  "rows": [
+    {
+      "region": "EU",
+      "tickets": 309,
+      "avg_resolution_hrs": 51.5,
+      "sla_breach_pct": 58.9,
+      "avg_satisfaction": 2.63
+    },
+    {
+      "region": "NA",
+      "tickets": 307,
+      "avg_resolution_hrs": 50.0,
+      "sla_breach_pct": 59.0,
+      "avg_satisfaction": 2.68
+    },
+    {
+      "region": "FE",
+      "tickets": 296,
+      "avg_resolution_hrs": 50.6,
+      "sla_breach_pct": 57.8,
+      "avg_satisfaction": 2.67
+    },
+    {
+      "region": "IN",
+      "tickets": 288,
+      "avg_resolution_hrs": 52.5,
+      "sla_breach_pct": 60.8,
+      "avg_satisfaction": 2.58
+    }
+  ]
+}

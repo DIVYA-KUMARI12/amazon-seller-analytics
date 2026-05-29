@@ -1,0 +1,52 @@
+{
+  "columns": [
+    "category",
+    "total",
+    "escalated_count",
+    "escalation_rate_pct"
+  ],
+  "rows": [
+    {
+      "category": "Suspensions",
+      "total": 122,
+      "escalated_count": 82,
+      "escalation_rate_pct": 67.2
+    },
+    {
+      "category": "Account Health",
+      "total": 196,
+      "escalated_count": 100,
+      "escalation_rate_pct": 51.0
+    },
+    {
+      "category": "A-to-Z Claims",
+      "total": 128,
+      "escalated_count": 62,
+      "escalation_rate_pct": 48.4
+    },
+    {
+      "category": "FBA",
+      "total": 156,
+      "escalated_count": 67,
+      "escalation_rate_pct": 42.9
+    },
+    {
+      "category": "Payments",
+      "total": 194,
+      "escalated_count": 73,
+      "escalation_rate_pct": 37.6
+    },
+    {
+      "category": "Listings",
+      "total": 249,
+      "escalated_count": 90,
+      "escalation_rate_pct": 36.1
+    },
+    {
+      "category": "Returns",
+      "total": 155,
+      "escalated_count": 52,
+      "escalation_rate_pct": 33.5
+    }
+  ]
+}

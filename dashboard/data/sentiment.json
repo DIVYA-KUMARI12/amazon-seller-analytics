@@ -1,0 +1,58 @@
+{
+  "overall_distribution": {
+    "Positive": 107,
+    "Neutral": 513,
+    "Negative": 580
+  },
+  "by_category": [
+    {
+      "category": "Suspensions",
+      "avg_sentiment": -0.349,
+      "positive": 0,
+      "neutral": 39,
+      "negative": 83
+    },
+    {
+      "category": "Listings",
+      "avg_sentiment": -0.308,
+      "positive": 0,
+      "neutral": 122,
+      "negative": 127
+    },
+    {
+      "category": "FBA",
+      "avg_sentiment": -0.298,
+      "positive": 0,
+      "neutral": 81,
+      "negative": 75
+    },
+    {
+      "category": "Account Health",
+      "avg_sentiment": -0.251,
+      "positive": 68,
+      "neutral": 0,
+      "negative": 128
+    },
+    {
+      "category": "Payments",
+      "avg_sentiment": -0.246,
+      "positive": 0,
+      "neutral": 105,
+      "negative": 89
+    },
+    {
+      "category": "A-to-Z Claims",
+      "avg_sentiment": -0.092,
+      "positive": 0,
+      "neutral": 108,
+      "negative": 20
+    },
+    {
+      "category": "Returns",
+      "avg_sentiment": -0.087,
+      "positive": 39,
+      "neutral": 58,
+      "negative": 58
+    }
+  ]
+}

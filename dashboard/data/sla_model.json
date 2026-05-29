@@ -1,0 +1,65 @@
+{
+  "model": "Logistic Regression",
+  "target": "sla_breached",
+  "train_size": 960,
+  "test_size": 240,
+  "metrics": {
+    "accuracy": 0.588,
+    "precision": 0.629,
+    "recall": 0.714,
+    "f1": 0.669
+  },
+  "feature_importance": [
+    {
+      "feature": "First Response Hrs",
+      "importance": 0.3346
+    },
+    {
+      "feature": "Priority",
+      "importance": 0.267
+    },
+    {
+      "feature": "Region",
+      "importance": 0.1444
+    },
+    {
+      "feature": "Complaint Text Length",
+      "importance": 0.1072
+    },
+    {
+      "feature": "Refund Issued",
+      "importance": 0.0962
+    },
+    {
+      "feature": "Category",
+      "importance": 0.0505
+    }
+  ],
+  "normalization": {
+    "means": [
+      2.63125,
+      1.1666666666666667,
+      8.963229166666668,
+      114.18541666666667,
+      1.48125,
+      0.415625
+    ],
+    "stds": [
+      1.9125306370095094,
+      0.9559753599799992,
+      7.6661439126296935,
+      11.488173077549025,
+      1.126231964339496,
+      0.4928294424798502
+    ]
+  },
+  "weights": [
+    0.04522176517478557,
+    -0.238869076840127,
+    0.2993597119884289,
+    0.09588506430994691,
+    -0.1292095460008863,
+    0.08609452376319639
+  ],
+  "bias": 0.2236098422009538
+}

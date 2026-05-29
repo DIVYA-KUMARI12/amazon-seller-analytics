@@ -1,0 +1,92 @@
+{
+  "columns": [
+    "assigned_agent",
+    "tickets_handled",
+    "avg_resolution_hrs",
+    "sla_breaches",
+    "avg_satisfaction",
+    "escalation_rate_pct"
+  ],
+  "rows": [
+    {
+      "assigned_agent": "Fatima Al-Hassan",
+      "tickets_handled": 117,
+      "avg_resolution_hrs": 47.3,
+      "sla_breaches": 61,
+      "avg_satisfaction": 2.77,
+      "escalation_rate_pct": 41.0
+    },
+    {
+      "assigned_agent": "Samuel Adeyemi",
+      "tickets_handled": 120,
+      "avg_resolution_hrs": 51.8,
+      "sla_breaches": 73,
+      "avg_satisfaction": 2.73,
+      "escalation_rate_pct": 37.5
+    },
+    {
+      "assigned_agent": "Wei Zhang",
+      "tickets_handled": 129,
+      "avg_resolution_hrs": 54.3,
+      "sla_breaches": 78,
+      "avg_satisfaction": 2.67,
+      "escalation_rate_pct": 40.3
+    },
+    {
+      "assigned_agent": "Maria Lopez",
+      "tickets_handled": 125,
+      "avg_resolution_hrs": 51.9,
+      "sla_breaches": 71,
+      "avg_satisfaction": 2.66,
+      "escalation_rate_pct": 44.8
+    },
+    {
+      "assigned_agent": "Nadia Petrov",
+      "tickets_handled": 120,
+      "avg_resolution_hrs": 50.9,
+      "sla_breaches": 71,
+      "avg_satisfaction": 2.63,
+      "escalation_rate_pct": 44.2
+    },
+    {
+      "assigned_agent": "Priya Sharma",
+      "tickets_handled": 100,
+      "avg_resolution_hrs": 52.1,
+      "sla_breaches": 60,
+      "avg_satisfaction": 2.62,
+      "escalation_rate_pct": 40.0
+    },
+    {
+      "assigned_agent": "Carlos Rivera",
+      "tickets_handled": 114,
+      "avg_resolution_hrs": 51.1,
+      "sla_breaches": 69,
+      "avg_satisfaction": 2.61,
+      "escalation_rate_pct": 42.1
+    },
+    {
+      "assigned_agent": "David Kim",
+      "tickets_handled": 115,
+      "avg_resolution_hrs": 52.3,
+      "sla_breaches": 65,
+      "avg_satisfaction": 2.6,
+      "escalation_rate_pct": 48.7
+    },
+    {
+      "assigned_agent": "Aisha Patel",
+      "tickets_handled": 133,
+      "avg_resolution_hrs": 48.8,
+      "sla_breaches": 84,
+      "avg_satisfaction": 2.6,
+      "escalation_rate_pct": 43.6
+    },
+    {
+      "assigned_agent": "James Okafor",
+      "tickets_handled": 127,
+      "avg_resolution_hrs": 50.9,
+      "sla_breaches": 77,
+      "avg_satisfaction": 2.51,
+      "escalation_rate_pct": 55.1
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "columns": [
+    "month",
+    "total_tickets",
+    "sla_breaches",
+    "escalations",
+    "avg_resolution_hrs"
+  ],
+  "rows": [
+    {
+      "month": "2024-01",
+      "total_tickets": 55,
+      "sla_breaches": 38,
+      "escalations": 28,
+      "avg_resolution_hrs": 56.0
+    },
+    {
+      "month": "2024-02",
+      "total_tickets": 40,
+      "sla_breaches": 18,
+      "escalations": 19,
+      "avg_resolution_hrs": 44.2
+    },
+    {
+      "month": "2024-03",
+      "total_tickets": 51,
+      "sla_breaches": 22,
+      "escalations": 23,
+      "avg_resolution_hrs": 48.5
+    },
+    {
+      "month": "2024-04",
+      "total_tickets": 50,
+      "sla_breaches": 37,
+      "escalations": 25,
+      "avg_resolution_hrs": 56.9
+    },
+    {
+      "month": "2024-05",
+      "total_tickets": 48,
+      "sla_breaches": 28,
+      "escalations": 23,
+      "avg_resolution_hrs": 49.3
+    },
+    {
+      "month": "2024-06",
+      "total_tickets": 45,
+      "sla_breaches": 22,
+      "escalations": 15,
+      "avg_resolution_hrs": 45.1
+    },
+    {
+      "month": "2024-07",
+      "total_tickets": 64,
+      "sla_breaches": 40,
+      "escalations": 28,
+      "avg_resolution_hrs": 52.4
+    },
+    {
+      "month": "2024-08",
+      "total_tickets": 60,
+      "sla_breaches": 31,
+      "escalations": 22,
+      "avg_resolution_hrs": 40.9
+    },
+    {
+      "month": "2024-09",
+      "total_tickets": 46,
+      "sla_breaches": 34,
+      "escalations": 16,
+      "avg_resolution_hrs": 63.0
+    },
+    {
+      "month": "2024-10",
+      "total_tickets": 49,
+      "sla_breaches": 28,
+      "escalations": 18,
+      "avg_resolution_hrs": 45.9
+    },
+    {
+      "month": "2024-11",
+      "total_tickets": 50,
+      "sla_breaches": 27,
+      "escalations": 22,
+      "avg_resolution_hrs": 51.5
+    },
+    {
+      "month": "2024-12",
+      "total_tickets": 48,
+      "sla_breaches": 27,
+      "escalations": 26,
+      "avg_resolution_hrs": 52.7
+    },
+    {
+      "month": "2025-01",
+      "total_tickets": 52,
+      "sla_breaches": 29,
+      "escalations": 19,
+      "avg_resolution_hrs": 49.4
+    },
+    {
+      "month": "2025-02",
+      "total_tickets": 56,
+      "sla_breaches": 37,
+      "escalations": 27,
+      "avg_resolution_hrs": 50.2
+    },
+    {
+      "month": "2025-03",
+      "total_tickets": 58,
+      "sla_breaches": 34,
+      "escalations": 23,
+      "avg_resolution_hrs": 50.9
+    },
+    {
+      "month": "2025-04",
+      "total_tickets": 41,
+      "sla_breaches": 24,
+      "escalations": 19,
+      "avg_resolution_hrs": 58.2
+    },
+    {
+      "month": "2025-05",
+      "total_tickets": 42,
+      "sla_breaches": 27,
+      "escalations": 15,
+      "avg_resolution_hrs": 59.5
+    },
+    {
+      "month": "2025-06",
+      "total_tickets": 70,
+      "sla_breaches": 40,
+      "escalations": 32,
+      "avg_resolution_hrs": 48.7
+    },
+    {
+      "month": "2025-07",
+      "total_tickets": 50,
+      "sla_breaches": 33,
+      "escalations": 20,
+      "avg_resolution_hrs": 47.5
+    },
+    {
+      "month": "2025-08",
+      "total_tickets": 44,
+      "sla_breaches": 30,
+      "escalations": 23,
+      "avg_resolution_hrs": 55.6
+    },
+    {
+      "month": "2025-09",
+      "total_tickets": 47,
+      "sla_breaches": 32,
+      "escalations": 22,
+      "avg_resolution_hrs": 54.2
+    },
+    {
+      "month": "2025-10",
+      "total_tickets": 39,
+      "sla_breaches": 20,
+      "escalations": 19,
+      "avg_resolution_hrs": 46.7
+    },
+    {
+      "month": "2025-11",
+      "total_tickets": 50,
+      "sla_breaches": 30,
+      "escalations": 27,
+      "avg_resolution_hrs": 57.0
+    },
+    {
+      "month": "2025-12",
+      "total_tickets": 45,
+      "sla_breaches": 21,
+      "escalations": 15,
+      "avg_resolution_hrs": 45.8
+    }
+  ]
+}

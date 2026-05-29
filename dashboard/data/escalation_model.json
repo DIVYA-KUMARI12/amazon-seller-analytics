@@ -1,0 +1,47 @@
+{
+  "model": "Random Forest Classifier",
+  "target": "escalated",
+  "train_size": 960,
+  "test_size": 240,
+  "metrics": {
+    "accuracy": 0.6,
+    "precision": 0.609,
+    "recall": 0.378,
+    "f1": 0.467
+  },
+  "feature_importance": [
+    {
+      "feature": "First Response Hrs",
+      "importance": 0.206
+    },
+    {
+      "feature": "Resolution Hrs",
+      "importance": 0.176
+    },
+    {
+      "feature": "Complaint Text Length",
+      "importance": 0.1404
+    },
+    {
+      "feature": "Category",
+      "importance": 0.1292
+    },
+    {
+      "feature": "Priority",
+      "importance": 0.118
+    },
+    {
+      "feature": "Region",
+      "importance": 0.0974
+    },
+    {
+      "feature": "SLA Breached",
+      "importance": 0.0674
+    },
+    {
+      "feature": "Refund Issued",
+      "importance": 0.0655
+    }
+  ],
+  "threshold": 0.5
+}

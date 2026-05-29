@@ -1,0 +1,40 @@
+{
+  "columns": [
+    "escalation_reason",
+    "count"
+  ],
+  "rows": [
+    {
+      "escalation_reason": "Seller threatened legal action",
+      "count": 75
+    },
+    {
+      "escalation_reason": "High-value account ($100k+ sales)",
+      "count": 74
+    },
+    {
+      "escalation_reason": "Regulatory requirement",
+      "count": 66
+    },
+    {
+      "escalation_reason": "Repeat complaint (3rd time)",
+      "count": 65
+    },
+    {
+      "escalation_reason": "Media / PR risk",
+      "count": 64
+    },
+    {
+      "escalation_reason": "Policy ambiguity",
+      "count": 63
+    },
+    {
+      "escalation_reason": "SLA severely breached",
+      "count": 61
+    },
+    {
+      "escalation_reason": "System error confirmed",
+      "count": 58
+    }
+  ]
+}

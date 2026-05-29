@@ -1,0 +1,60 @@
+{
+  "columns": [
+    "category",
+    "total_tickets",
+    "avg_resolution_hrs",
+    "sla_breach_pct",
+    "avg_satisfaction"
+  ],
+  "rows": [
+    {
+      "category": "Listings",
+      "total_tickets": 249,
+      "avg_resolution_hrs": 28.9,
+      "sla_breach_pct": 60.6,
+      "avg_satisfaction": 2.69
+    },
+    {
+      "category": "Account Health",
+      "total_tickets": 196,
+      "avg_resolution_hrs": 53.1,
+      "sla_breach_pct": 58.7,
+      "avg_satisfaction": 2.62
+    },
+    {
+      "category": "Payments",
+      "total_tickets": 194,
+      "avg_resolution_hrs": 27.7,
+      "sla_breach_pct": 59.3,
+      "avg_satisfaction": 2.69
+    },
+    {
+      "category": "FBA",
+      "total_tickets": 156,
+      "avg_resolution_hrs": 79.0,
+      "sla_breach_pct": 55.8,
+      "avg_satisfaction": 2.66
+    },
+    {
+      "category": "Returns",
+      "total_tickets": 155,
+      "avg_resolution_hrs": 56.7,
+      "sla_breach_pct": 58.1,
+      "avg_satisfaction": 2.77
+    },
+    {
+      "category": "A-to-Z Claims",
+      "total_tickets": 128,
+      "avg_resolution_hrs": 57.1,
+      "sla_breach_pct": 61.7,
+      "avg_satisfaction": 2.59
+    },
+    {
+      "category": "Suspensions",
+      "total_tickets": 122,
+      "avg_resolution_hrs": 81.5,
+      "sla_breach_pct": 59.0,
+      "avg_satisfaction": 2.35
+    }
+  ]
+}

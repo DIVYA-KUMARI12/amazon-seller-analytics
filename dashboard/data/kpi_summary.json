@@ -1,0 +1,22 @@
+{
+  "columns": [
+    "total_tickets",
+    "escalation_rate_pct",
+    "sla_breach_rate_pct",
+    "avg_resolution_hrs",
+    "avg_satisfaction",
+    "total_refunds",
+    "total_refund_usd"
+  ],
+  "rows": [
+    {
+      "total_tickets": 1200,
+      "escalation_rate_pct": 43.8,
+      "sla_breach_rate_pct": 59.1,
+      "avg_resolution_hrs": 51.1,
+      "avg_satisfaction": 2.64,
+      "total_refunds": 500,
+      "total_refund_usd": 1236823.66
+    }
+  ]
+}

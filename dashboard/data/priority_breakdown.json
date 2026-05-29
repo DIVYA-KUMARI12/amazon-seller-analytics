@@ -1,0 +1,39 @@
+{
+  "columns": [
+    "priority",
+    "tickets",
+    "sla_breach_pct",
+    "escalation_pct",
+    "avg_satisfaction"
+  ],
+  "rows": [
+    {
+      "priority": "Critical",
+      "tickets": 136,
+      "sla_breach_pct": 50.0,
+      "escalation_pct": 54.4,
+      "avg_satisfaction": 2.29
+    },
+    {
+      "priority": "High",
+      "tickets": 265,
+      "sla_breach_pct": 55.1,
+      "escalation_pct": 58.9,
+      "avg_satisfaction": 2.54
+    },
+    {
+      "priority": "Medium",
+      "tickets": 467,
+      "sla_breach_pct": 61.0,
+      "escalation_pct": 37.3,
+      "avg_satisfaction": 2.73
+    },
+    {
+      "priority": "Low",
+      "tickets": 332,
+      "sla_breach_pct": 63.3,
+      "escalation_pct": 36.7,
+      "avg_satisfaction": 2.74
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "columns": [
+    "category",
+    "region",
+    "avg_satisfaction"
+  ],
+  "rows": [
+    {
+      "category": "A-to-Z Claims",
+      "region": "EU",
+      "avg_satisfaction": 2.57
+    },
+    {
+      "category": "A-to-Z Claims",
+      "region": "FE",
+      "avg_satisfaction": 2.73
+    },
+    {
+      "category": "A-to-Z Claims",
+      "region": "IN",
+      "avg_satisfaction": 2.7
+    },
+    {
+      "category": "A-to-Z Claims",
+      "region": "NA",
+      "avg_satisfaction": 2.39
+    },
+    {
+      "category": "Account Health",
+      "region": "EU",
+      "avg_satisfaction": 2.47
+    },
+    {
+      "category": "Account Health",
+      "region": "FE",
+      "avg_satisfaction": 2.7
+    },
+    {
+      "category": "Account Health",
+      "region": "IN",
+      "avg_satisfaction": 2.63
+    },
+    {
+      "category": "Account Health",
+      "region": "NA",
+      "avg_satisfaction": 2.67
+    },
+    {
+      "category": "FBA",
+      "region": "EU",
+      "avg_satisfaction": 2.7
+    },
+    {
+      "category": "FBA",
+      "region": "FE",
+      "avg_satisfaction": 2.67
+    },
+    {
+      "category": "FBA",
+      "region": "IN",
+      "avg_satisfaction": 2.58
+    },
+    {
+      "category": "FBA",
+      "region": "NA",
+      "avg_satisfaction": 2.67
+    },
+    {
+      "category": "Listings",
+      "region": "EU",
+      "avg_satisfaction": 2.71
+    },
+    {
+      "category": "Listings",
+      "region": "FE",
+      "avg_satisfaction": 2.72
+    },
+    {
+      "category": "Listings",
+      "region": "IN",
+      "avg_satisfaction": 2.64
+    },
+    {
+      "category": "Listings",
+      "region": "NA",
+      "avg_satisfaction": 2.69
+    },
+    {
+      "category": "Payments",
+      "region": "EU",
+      "avg_satisfaction": 2.63
+    },
+    {
+      "category": "Payments",
+      "region": "FE",
+      "avg_satisfaction": 2.58
+    },
+    {
+      "category": "Payments",
+      "region": "IN",
+      "avg_satisfaction": 2.6
+    },
+    {
+      "category": "Payments",
+      "region": "NA",
+      "avg_satisfaction": 2.94
+    },
+    {
+      "category": "Returns",
+      "region": "EU",
+      "avg_satisfaction": 2.82
+    },
+    {
+      "category": "Returns",
+      "region": "FE",
+      "avg_satisfaction": 2.86
+    },
+    {
+      "category": "Returns",
+      "region": "IN",
+      "avg_satisfaction": 2.66
+    },
+    {
+      "category": "Returns",
+      "region": "NA",
+      "avg_satisfaction": 2.77
+    },
+    {
+      "category": "Suspensions",
+      "region": "EU",
+      "avg_satisfaction": 2.45
+    },
+    {
+      "category": "Suspensions",
+      "region": "FE",
+      "avg_satisfaction": 2.37
+    },
+    {
+      "category": "Suspensions",
+      "region": "IN",
+      "avg_satisfaction": 2.24
+    },
+    {
+      "category": "Suspensions",
+      "region": "NA",
+      "avg_satisfaction": 2.36
+    }
+  ]
+}
